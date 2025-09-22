@@ -5,7 +5,9 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 # Download punkt tokenizer if not available
-nltk.download('punkt')
+import nltk
+nltk.download('punkt', quiet=True)
+from nltk.tokenize import sent_tokenize
 
 # -----------------------------
 # Preprocess the text
@@ -100,6 +102,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
