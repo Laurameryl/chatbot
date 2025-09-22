@@ -1,8 +1,44 @@
+import nltk
+import streamlit as st
+import os
 import streamlit as st
 import nltk
 import re
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+
+# Configure NLTK for Streamlit Cloud
+@st.cache_resource
+def setup_nltk():
+    # Create a writable directory for NLTK data
+    nltk_dir = '/tmp/nltk_data'
+    os.makedirs(nltk_dir, exist_ok=True)
+    nltk.data.path.append(nltk_dir)
+    
+    # Download required NLTK resources
+    resources = ['punkt']
+    
+    for resource in resources:
+        try:
+            if resource == 'punkt':
+                nltk.data.find('tokenizers/punkt')
+            st.write(f"✓ {resource} found")
+        except LookupError:
+            st.write(f"📥 Downloading {resource}...")
+            nltk.download(resource, download_dir=nltk_dir, quiet=True)
+            st.write(f"✓ {resource} downloaded")
+
+# Initialize NLTK
+setup_nltk()
+
+# Now safely import and use NLTK
+from nltk.tokenize import sent_tokenize
+
+# Your existing preprocessing function
+def preprocess(text):
+    sentences = sent_tokenize(text)
+    return sentences
+
 
 # Download punkt tokenizer if not available
 import nltk
@@ -102,6 +138,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
