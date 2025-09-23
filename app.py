@@ -6,6 +6,12 @@ import nltk
 import re
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+import nltk
+
+# Make sure both punkt and punkt_tab are available
+nltk.download("punkt")
+nltk.download("punkt_tab")
+
 
 # Configure NLTK for Streamlit Cloud
 @st.cache_resource
@@ -138,6 +144,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 
